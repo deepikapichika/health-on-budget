@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="/" class="back-home">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+                <div class="logo" style="text-align: center; margin-bottom: 1.5rem;">
+                    <i class="fas fa-heartbeat" style="font-size: 2.5rem; color: #4CAF50;"></i>
+                    <span style="font-size: 1.5rem; font-weight: 700;">Health on Budget</span>
+                </div>
+                <h2>Create Account</h2>
+                <p>Join us to start your healthy eating journey</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" required placeholder="Enter your username">
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" required placeholder="Enter your email address">
+                    <small class="input-hint">We'll never share your email with anyone else.</small>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required placeholder="Create a strong password">
+                        <button type="button" class="toggle-password" data-target="password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="input-hint">Password must be at least 6 characters</small>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="termsCheckbox" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary" id="registerBtn" style="width: 100%; margin-top: 0.5rem;">
+                    <span>Create Account</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button class="social-btn apple-btn">
+                    <i class="fab fa-apple"></i> Continue with Apple
+                </button>
+            </div>
+            
+            <p class="auth-footer">
+                Already have an account? <a href="#" id="showLogin">Sign in here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Welcome Back! 👋</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        <button type="button" class="toggle-password" data-target="loginPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#" id="modalSignup">Create one</a></p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Additional styles specific to register page */
+        .input-hint {
+            display: block;
+            font-size: 0.7rem;
+            color: #a0aec0;
+            margin-top: 0.25rem;
+        }
+        
+        .terms-checkbox {
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #4a5568;
+            user-select: none;
+        }
+        
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+        
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #fff;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .checkbox-container:hover input ~ .checkmark {
+            border-color: #4CAF50;
+        }
+        
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+        }
+        
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+        
+        .checkbox-container .checkmark:after {
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        .checkbox-container a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        
+        .checkbox-container a:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+        
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            background: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #4a5568;
+        }
+        
+        .social-btn:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+        
+        .google-btn i {
+            color: #DB4437;
+            font-size: 1.1rem;
+        }
+        
+        .apple-btn i {
+            color: #000;
+            font-size: 1.1rem;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin: -0.5rem 0 1rem;
+        }
+        
+        .forgot-password a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        .modal-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .modal-footer p {
+            color: #718096;
+            font-size: 0.85rem;
+        }
+        
+        .modal-footer a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 4px;
+            border-radius: 2px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+        
+        .strength-text {
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+    </style>
+
+    <script>
+        // Password toggle functionality
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                if (input) {
+                    const type = input.type === 'password' ? 'text' : 'password';
+                    input.type = type;
+                    btn.querySelector('i').classList.toggle('fa-eye');
+                    btn.querySelector('i').classList.toggle('fa-eye-slash');
+                }
+            });
+        });
+        
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                let strengthText = '';
+                let strengthColor = '';
+                
+                if (password.length >= 6) strength++;
+                if (password.length >= 10) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                if (strength <= 2) {
+                    strengthText = 'Weak';
+                    strengthColor = '#ef4444';
+                } else if (strength <= 4) {
+                    strengthText = 'Medium';
+                    strengthColor = '#f59e0b';
+                } else {
+                    strengthText = 'Strong';
+                    strengthColor = '#10b981';
+                }
+                
+                let strengthBar = document.getElementById('strengthBar');
+                if (!strengthBar) {
+                    const wrapper = this.parentElement;
+                    const strengthDiv = document.createElement('div');
+                    strengthDiv.className = 'password-strength';
+                    strengthDiv.innerHTML = '<div class="strength-bar" id="strengthBar"></div><span class="strength-text" id="strengthText"></span>';
+                    wrapper.appendChild(strengthDiv);
+                    strengthBar = document.getElementById('strengthBar');
+                }
+                
+                if (strengthBar) {
+                    strengthBar.style.width = `${(strength / 5) * 100}%`;
+                    strengthBar.style.background = strengthColor;
+                    document.getElementById('strengthText').textContent = strengthText;
+                    document.getElementById('strengthText').style.color = strengthColor;
+                }
+            });
+        }
+        
+        // Form submission
+        const registerForm = document.getElementById('registerForm');
+        if (registerForm) {
+            registerForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const termsCheckbox = document.getElementById('termsCheckbox');
+                
+                // Validation
+                if (!username || !email || !password || !confirmPassword) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    alert('Password must be at least 6 characters long');
+                    return;
+                }
+                
+                if (!termsCheckbox.checked) {
+                    alert('Please agree to the Terms of Service and Privacy Policy');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, email, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        localStorage.setItem('userId', data.userId);
+                        localStorage.setItem('username', username);
+                        window.location.href = '/steps';
+                    } else {
+                        alert(data.error || 'Registration failed. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Registration failed. Please make sure the server is running.');
+                }
+            });
+        }
+        
+        // Login modal
+        const modal = document.getElementById('loginModal');
+        const showLoginBtn = document.getElementById('showLogin');
+        const closeModal = document.querySelector('.close-modal');
+        const modalSignup = document.getElementById('modalSignup');
+        
+        if (showLoginBtn) {
+            showLoginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.style.display = 'flex';
+            });
+        }
+        
+        if (modalSignup) {
+            modalSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.style.display = 'none';
+            });
+        }
+        
+        if (closeModal) {
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        }
+        
+        // Login form
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (!email || !password) {
+                    alert('Please enter email and password');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        localStorage.setItem('userId', data.userId);
+                        localStorage.setItem('username', data.username);
+                        
+                        // Check if user has completed steps
+                        const profileRes = await fetch(`/api/profile/${data.userId}`);
+                        const profileData = await profileRes.json();
+                        
+                        if (profileData.profile) {
+                            window.location.href = '/dashboard';
+                        } else {
+                            window.location.href = '/steps';
+                        }
+                    } else {
+                        alert('Invalid email or password');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Login failed. Please try again.');
+                }
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

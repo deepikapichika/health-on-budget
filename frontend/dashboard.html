@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health on <span class="highlight">Budget</span></span>
+            </div>
+            <div class="nav-links">
+                <span class="user-greeting" id="userGreeting"></span>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Your Personalized Meal Plan</h1>
+            <p>Based on your profile and budget</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Profile Summary Card -->
+            <div class="dashboard-card profile-card">
+                <h3><i class="fas fa-user"></i> Your Profile</h3>
+                <div id="profileSummary"></div>
+            </div>
+
+            <!-- Meal Plan Card -->
+            <div class="dashboard-card meal-plan-card">
+                <h3><i class="fas fa-utensils"></i> Today's Meal Plan</h3>
+                <div id="mealPlan"></div>
+                <button id="regenerateBtn" class="btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Regenerate Plan
+                </button>
+            </div>
+
+            <!-- Nutrition Summary Card -->
+            <div class="dashboard-card nutrition-card">
+                <h3><i class="fas fa-chart-line"></i> Nutrition Summary</h3>
+                <div id="nutritionSummary"></div>
+            </div>
+
+            <!-- Tips Card -->
+            <div class="dashboard-card tips-card">
+                <h3><i class="fas fa-lightbulb"></i> Health Tips</h3>
+                <div id="tipsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

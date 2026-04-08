@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Your Profile - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="steps-page">
+    <div class="steps-container">
+        <div class="steps-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="step-indicators">
+                <div class="step-indicator active" data-step="1">1</div>
+                <div class="step-indicator" data-step="2">2</div>
+                <div class="step-indicator" data-step="3">3</div>
+                <div class="step-indicator" data-step="4">4</div>
+                <div class="step-indicator" data-step="5">5</div>
+            </div>
+        </div>
+
+        <div class="steps-card">
+            <!-- Step 1: Workout Frequency -->
+            <div class="step-content active" data-step="1">
+                <h2>How often do you work out?</h2>
+                <p>This helps us recommend the right meals and routines for your lifestyle.</p>
+                
+                <div class="options-grid">
+                    <div class="option-card" data-value="daily">
+                        <i class="fas fa-running"></i>
+                        <h4>Daily</h4>
+                        <p>Every day</p>
+                    </div>
+                    <div class="option-card" data-value="4-6 times">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>4-6 times a week</h4>
+                        <p>Most days</p>
+                    </div>
+                    <div class="option-card" data-value="2-3 times">
+                        <i class="fas fa-walking"></i>
+                        <h4>2-3 times a week</h4>
+                        <p>Few times</p>
+                    </div>
+                    <div class="option-card" data-value="once a week">
+                        <i class="fas fa-bed"></i>
+                        <h4>Once a week</h4>
+                        <p>Rarely</p>
+                    </div>
+                    <div class="option-card" data-value="rarely">
+                        <i class="fas fa-couch"></i>
+                        <h4>Rarely</h4>
+                        <p>Almost never</p>
+                    </div>
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="btn-next" disabled>Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Dietary Preferences -->
+            <div class="step-content" data-step="2">
+                <h2>What do you prefer most?</h2>
+                <p>Select all dietary preferences that apply to you.</p>
+                
+                <div class="options-grid multi-select">
+                    <div class="option-card" data-value="Vegetarian">
+                        <i class="fas fa-seedling"></i>
+                        <h4>Vegetarian</h4>
+                    </div>
+                    <div class="option-card" data-value="Vegan">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Vegan</h4>
+                    </div>
+                    <div class="option-card" data-value="High Protein">
+                        <i class="fas fa-egg"></i>
+                        <h4>High Protein</h4>
+                    </div>
+                    <div class="option-card" data-value="Low Carb">
+                        <i class="fas fa-bread-slice"></i>
+                        <h4>Low Carb</h4>
+                    </div>
+                    <div class="option-card" data-value="Keto">
+                        <i class="fas fa-cheese"></i>
+                        <h4>Keto</h4>
+                    </div>
+                    <div class="option-card" data-value="Paleo">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <h4>Paleo</h4>
+                    </div>
+                    <div class="option-card" data-value="Mediterranean">
+                        <i class="fas fa-olive"></i>
+                        <h4>Mediterranean</h4>
+                    </div>
+                    <div class="option-card" data-value="Gluten-Free">
+                        <i class="fas fa-wheat-awn-slash"></i>
+                        <h4>Gluten-Free</h4>
+                    </div>
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-next" disabled>Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Allergies -->
+            <div class="step-content" data-step="3">
+                <h2>What are you allergic to?</h2>
+                <p>Select any food allergies or sensitivities (optional).</p>
+                
+                <div class="options-grid multi-select">
+                    <div class="option-card" data-value="Peanuts">
+                        <i class="fas fa-jar"></i>
+                        <h4>Peanuts</h4>
+                    </div>
+                    <div class="option-card" data-value="Tree Nuts">
+                        <i class="fas fa-tree"></i>
+                        <h4>Tree Nuts</h4>
+                    </div>
+                    <div class="option-card" data-value="Dairy">
+                        <i class="fas fa-cheese"></i>
+                        <h4>Dairy</h4>
+                    </div>
+                    <div class="option-card" data-value="Eggs">
+                        <i class="fas fa-egg"></i>
+                        <h4>Eggs</h4>
+                    </div>
+                    <div class="option-card" data-value="Soy">
+                        <i class="fas fa-seedling"></i>
+                        <h4>Soy</h4>
+                    </div>
+                    <div class="option-card" data-value="Shellfish">
+                        <i class="fas fa-fish"></i>
+                        <h4>Shellfish</h4>
+                    </div>
+                    <div class="option-card" data-value="Fish">
+                        <i class="fas fa-fish-fins"></i>
+                        <h4>Fish</h4>
+                    </div>
+                    <div class="option-card" data-value="Wheat">
+                        <i class="fas fa-wheat-awn"></i>
+                        <h4>Wheat</h4>
+                    </div>
+                    <div class="option-card" data-value="Gluten">
+                        <i class="fas fa-wheat-awn-slash"></i>
+                        <h4>Gluten</h4>
+                    </div>
+                    <div class="option-card" data-value="No allergies">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>No allergies</h4>
+                    </div>
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-next">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Location - IMPROVED -->
+            <div class="step-content" data-step="4">
+                <h2>Where are you located?</h2>
+                <p>Enter your city or area to find affordable food options nearby.</p>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Your City</label>
+                    <div class="location-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="location" placeholder="e.g., Mumbai, Bangalore, Delhi, Chennai" autocomplete="off">
+                    </div>
+                </div>
+                
+                <div class="popular-cities">
+                    <h4><i class="fas fa-star"></i> Popular Cities</h4>
+                    <div class="city-chips">
+                        <span class="city-chip" data-city="Mumbai">🇮🇳 Mumbai</span>
+                        <span class="city-chip" data-city="Delhi">🇮🇳 Delhi NCR</span>
+                        <span class="city-chip" data-city="Bangalore">🇮🇳 Bangalore</span>
+                        <span class="city-chip" data-city="Chennai">🇮🇳 Chennai</span>
+                        <span class="city-chip" data-city="Kolkata">🇮🇳 Kolkata</span>
+                        <span class="city-chip" data-city="Hyderabad">🇮🇳 Hyderabad</span>
+                        <span class="city-chip" data-city="Pune">🇮🇳 Pune</span>
+                        <span class="city-chip" data-city="Ahmedabad">🇮🇳 Ahmedabad</span>
+                        <span class="city-chip" data-city="Jaipur">🇮🇳 Jaipur</span>
+                        <span class="city-chip" data-city="Lucknow">🇮🇳 Lucknow</span>
+                    </div>
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-next" id="locationNext" disabled>Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 5: Budget - IMPROVED -->
+            <div class="step-content" data-step="5">
+                <h2>What's your food budget?</h2>
+                <p>Enter at least one budget amount to help us suggest affordable meals.</p>
+                
+                <div class="quick-budget">
+                    <button type="button" class="quick-budget-btn" data-amount="100">💰 ₹100/day</button>
+                    <button type="button" class="quick-budget-btn" data-amount="150">💰 ₹150/day</button>
+                    <button type="button" class="quick-budget-btn" data-amount="200">💰 ₹200/day</button>
+                    <button type="button" class="quick-budget-btn" data-amount="250">💰 ₹250/day</button>
+                    <button type="button" class="quick-budget-btn" data-amount="300">💰 ₹300/day</button>
+                </div>
+                
+                <div class="budget-inputs">
+                    <div class="budget-card">
+                        <label><i class="fas fa-sun"></i> Daily Budget</label>
+                        <div class="budget-input-wrapper">
+                            <span>₹</span>
+                            <input type="number" id="dailyBudget" placeholder="Enter daily budget" value="150">
+                        </div>
+                        <div class="budget-slider">
+                            <input type="range" id="budgetSlider" min="50" max="500" step="10" value="150">
+                            <div class="budget-range-values">
+                                <span>₹50</span>
+                                <span>₹150</span>
+                                <span>₹300</span>
+                                <span>₹500</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-card">
+                        <label><i class="fas fa-calendar-week"></i> Weekly Budget</label>
+                        <div class="budget-input-wrapper">
+                            <span>₹</span>
+                            <input type="number" id="weeklyBudget" placeholder="Auto-calculated" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-card">
+                        <label><i class="fas fa-calendar-alt"></i> Monthly Budget</label>
+                        <div class="budget-input-wrapper">
+                            <span>₹</span>
+                            <input type="number" id="monthlyBudget" placeholder="Auto-calculated" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>💡 <strong>Pro Tip:</strong> A student can typically eat well on ₹150-250 per day! This budget covers 3 balanced meals with protein, carbs, and veggies.</p>
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-complete" id="completeBtn">Complete <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
