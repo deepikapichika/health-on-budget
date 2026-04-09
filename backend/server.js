@@ -19,12 +19,10 @@ const userProfiles = [];
 app.post('/api/register', (req, res) => {
     const { username, email, password } = req.body;
     
-    // Check if user exists
     if (users.find(u => u.email === email)) {
         return res.status(400).json({ error: "User already exists" });
     }
     
-    // Save user
     const user = { id: users.length + 1, username, email, password };
     users.push(user);
     
@@ -44,12 +42,26 @@ app.post('/api/login', (req, res) => {
     res.json({ success: true, userId: user.id, username: user.username });
 });
 
-// Save user profile (steps data)
+// Save user profile (steps data) - UPDATED with health metrics
 app.post('/api/save-profile', (req, res) => {
-    const { userId, workoutFrequency, dietaryPreferences, allergies, location, budget } = req.body;
+    const { userId, workoutFrequency, dietaryPreferences, allergies, location, budget, age, height, weight, gender, dailyCalorieNeeds, dailyProteinNeeds } = req.body;
     
     const existingIndex = userProfiles.findIndex(p => p.userId === userId);
-    const profile = { userId, workoutFrequency, dietaryPreferences, allergies, location, budget, createdAt: new Date() };
+    const profile = { 
+        userId, 
+        workoutFrequency, 
+        dietaryPreferences, 
+        allergies, 
+        location, 
+        budget,
+        age,
+        height,
+        weight,
+        gender,
+        dailyCalorieNeeds,
+        dailyProteinNeeds,
+        createdAt: new Date() 
+    };
     
     if (existingIndex >= 0) {
         userProfiles[existingIndex] = profile;
@@ -60,10 +72,13 @@ app.post('/api/save-profile', (req, res) => {
     res.json({ success: true });
 });
 
-// Get user profile
+// Get user profile - UPDATED to return health metrics
 app.get('/api/profile/:userId', (req, res) => {
     const profile = userProfiles.find(p => p.userId === parseInt(req.params.userId));
-    res.json({ success: true, profile: profile || null });
+    res.json({ 
+        success: true, 
+        profile: profile || null 
+    });
 });
 
 // Generate meal plan based on profile
@@ -72,7 +87,6 @@ app.post('/api/generate-meal-plan', (req, res) => {
     
     const profile = userProfiles.find(p => p.userId === userId);
     
-    // Food database
     const foods = {
         vegetarian: ["🥗 Paneer Tikka", "🍛 Dal Makhani", "🥬 Palak Paneer", "🍚 Veg Biryani"],
         vegan: ["🥑 Avocado Sandwich", "🥗 Chana Masala", "🍛 Veg Curry", "🥬 Mixed Salad"],
