@@ -18,6 +18,311 @@ function setUsername(name) {
 function clearAuth() {
     localStorage.removeItem('userId');
     localStorage.removeItem('username');
+    localStorage.removeItem('userExpenses');
+    localStorage.removeItem('userBudget');
+    localStorage.removeItem('currentNutrition');
+    localStorage.removeItem('dietaryPreferences');
+}
+
+// ========== BUDGET TRACKER FUNCTIONS ==========
+let userExpenses = JSON.parse(localStorage.getItem('userExpenses')) || [];
+let userBudget = JSON.parse(localStorage.getItem('userBudget')) || { daily: 200, weekly: 1400, monthly: 6000 };
+
+function updateBudgetDisplay() {
+    const totalExpenses = userExpenses.reduce((sum, exp) => sum + exp.amount, 0);
+    const remaining = userBudget.daily - totalExpenses;
+    
+    const dailyDisplay = document.getElementById('dailyBudgetDisplay');
+    const weeklyDisplay = document.getElementById('weeklyBudgetDisplay');
+    const monthlyDisplay = document.getElementById('monthlyBudgetDisplay');
+    const remainingDisplay = document.getElementById('remainingBudget');
+    const expenseList = document.getElementById('expenseList');
+    
+    if (dailyDisplay) dailyDisplay.innerHTML = `₹${userBudget.daily}`;
+    if (weeklyDisplay) weeklyDisplay.innerHTML = `₹${userBudget.weekly}`;
+    if (monthlyDisplay) monthlyDisplay.innerHTML = `₹${userBudget.monthly}`;
+    if (remainingDisplay) remainingDisplay.innerHTML = `₹${remaining}`;
+    
+    // Update expense list
+    if (expenseList) {
+        if (userExpenses.length === 0) {
+            expenseList.innerHTML = '<div class="expense-item empty">No expenses added yet</div>';
+        } else {
+            expenseList.innerHTML = userExpenses.map(exp => `
+                <div class="expense-item">
+                    <span>${exp.description || 'Expense'}</span>
+                    <span>₹${exp.amount}</span>
+                </div>
+            `).join('');
+        }
+    }
+    
+    localStorage.setItem('userExpenses', JSON.stringify(userExpenses));
+    localStorage.setItem('userBudget', JSON.stringify(userBudget));
+}
+
+function addExpense(amount, description = 'Expense') {
+    if (amount > 0) {
+        userExpenses.push({ amount, description, date: new Date() });
+        updateBudgetDisplay();
+        return true;
+    }
+    return false;
+}
+
+// ========== MEALS DATABASE ==========
+const mealsDatabase = {
+    vegetarian: [
+        { name: "🥗 Sprouts Salad", price: 35, calories: 180, protein: 14, carbs: 25, fats: 5, fiber: 8, tags: ["Vegetarian", "High Protein", "Gluten-Free"] },
+        { name: "🍛 Dal Chawal", price: 40, calories: 350, protein: 12, carbs: 55, fats: 8, fiber: 6, tags: ["Vegetarian", "High Protein"] },
+        { name: "🥬 Palak Paneer", price: 60, calories: 320, protein: 15, carbs: 15, fats: 18, fiber: 4, tags: ["Vegetarian", "High Protein"] },
+        { name: "🍚 Veg Biryani", price: 50, calories: 400, protein: 10, carbs: 65, fats: 12, fiber: 5, tags: ["Vegetarian"] },
+        { name: "🥘 Paneer Butter Masala", price: 70, calories: 450, protein: 18, carbs: 20, fats: 22, fiber: 3, tags: ["Vegetarian"] },
+        { name: "🍲 Mix Veg Curry", price: 45, calories: 280, protein: 8, carbs: 30, fats: 12, fiber: 6, tags: ["Vegetarian", "Gluten-Free"] }
+    ],
+    vegan: [
+        { name: "🥑 Avocado Toast", price: 45, calories: 250, protein: 8, carbs: 30, fats: 12, fiber: 7, tags: ["Vegan", "Gluten-Free"] },
+        { name: "🥗 Chickpea Salad", price: 35, calories: 220, protein: 12, carbs: 30, fats: 8, fiber: 10, tags: ["Vegan", "High Protein"] },
+        { name: "🍛 Chana Masala", price: 45, calories: 300, protein: 14, carbs: 40, fats: 10, fiber: 8, tags: ["Vegan", "High Protein"] },
+        { name: "🥘 Tofu Curry", price: 65, calories: 350, protein: 16, carbs: 25, fats: 15, fiber: 5, tags: ["Vegan", "High Protein"] }
+    ],
+    "high protein": [
+        { name: "🥚 Egg White Omelette", price: 50, calories: 280, protein: 22, carbs: 8, fats: 15, fiber: 2, tags: ["High Protein", "Gluten-Free"] },
+        { name: "🍗 Grilled Chicken", price: 80, calories: 350, protein: 35, carbs: 5, fats: 20, fiber: 0, tags: ["High Protein"] },
+        { name: "🥛 Greek Yogurt Bowl", price: 60, calories: 200, protein: 18, carbs: 15, fats: 8, fiber: 3, tags: ["High Protein", "Vegetarian"] },
+        { name: "🐟 Tuna Salad", price: 75, calories: 250, protein: 28, carbs: 10, fats: 12, fiber: 2, tags: ["High Protein", "Gluten-Free"] }
+    ],
+    default: [
+        { name: "🥗 Mixed Vegetable Salad", price: 30, calories: 150, protein: 5, carbs: 20, fats: 6, fiber: 5, tags: ["Vegetarian", "Gluten-Free"] },
+        { name: "🍚 Rice + Dal", price: 35, calories: 320, protein: 10, carbs: 55, fats: 6, fiber: 4, tags: ["Vegetarian"] },
+        { name: "🥪 Veg Sandwich", price: 25, calories: 200, protein: 7, carbs: 30, fats: 7, fiber: 4, tags: ["Vegetarian"] },
+        { name: "🍝 Veg Pasta", price: 45, calories: 380, protein: 12, carbs: 50, fats: 14, fiber: 5, tags: ["Vegetarian"] }
+    ]
+};
+
+function loadMeals() {
+    const dietaryPref = localStorage.getItem('dietaryPreferences') || 'default';
+    let meals = mealsDatabase[dietaryPref.toLowerCase()] || mealsDatabase.default;
+    
+    // If dietary preference is an array (multiple selections), combine meals
+    if (dietaryPref.includes(',')) {
+        const prefs = dietaryPref.split(',');
+        meals = [];
+        prefs.forEach(pref => {
+            const key = pref.toLowerCase().trim();
+            if (mealsDatabase[key]) {
+                meals = [...meals, ...mealsDatabase[key]];
+            }
+        });
+        if (meals.length === 0) meals = mealsDatabase.default;
+        meals = [...new Map(meals.map(m => [m.name, m])).values()]; // Remove duplicates
+    }
+    
+    const mealsList = document.getElementById('mealsList');
+    if (mealsList) {
+        mealsList.innerHTML = meals.map(meal => `
+            <div class="meal-card" onclick="selectMeal(${JSON.stringify(meal).replace(/"/g, '&quot;')})">
+                <div class="meal-header">
+                    <span class="meal-name">${meal.name}</span>
+                    <span class="meal-price">₹${meal.price}</span>
+                </div>
+                <div class="meal-stats">
+                    <span>🔥 ${meal.calories} cal</span>
+                    <span>💪 ${meal.protein}g protein</span>
+                    <span>🍚 ${meal.carbs}g carbs</span>
+                </div>
+                <div class="meal-tags">
+                    ${meal.tags.map(tag => `<span class="tag ${tag.toLowerCase().replace(' ', '-')}">${tag}</span>`).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+// ========== NUTRITION TRACKER ==========
+let currentNutrition = JSON.parse(localStorage.getItem('currentNutrition')) || { calories: 0, protein: 0, carbs: 0, fats: 0, fiber: 0 };
+
+function updateNutritionDisplay() {
+    const proteinPercent = Math.min((currentNutrition.protein / 45) * 100, 100);
+    const carbsPercent = Math.min((currentNutrition.carbs / 250) * 100, 100);
+    const fatsPercent = Math.min((currentNutrition.fats / 50) * 100, 100);
+    const fiberPercent = Math.min((currentNutrition.fiber / 30) * 100, 100);
+    const caloriesPercent = Math.min((currentNutrition.calories / 2300) * 100, 100);
+    
+    const proteinValue = document.getElementById('proteinValue');
+    const carbsValue = document.getElementById('carbsValue');
+    const fatsValue = document.getElementById('fatsValue');
+    const fiberValue = document.getElementById('fiberValue');
+    
+    if (proteinValue) proteinValue.innerHTML = `${currentNutrition.protein}g / 45g`;
+    if (carbsValue) carbsValue.innerHTML = `${currentNutrition.carbs}g / 250g`;
+    if (fatsValue) fatsValue.innerHTML = `${currentNutrition.fats}g / 50g`;
+    if (fiberValue) fiberValue.innerHTML = `${currentNutrition.fiber}g / 30g`;
+    
+    // Update progress bars
+    const proteinFill = document.querySelector('.protein-fill');
+    const carbsFill = document.querySelector('.carbs-fill');
+    const fatsFill = document.querySelector('.fats-fill');
+    const fiberFill = document.querySelector('.fiber-fill');
+    
+    if (proteinFill) proteinFill.style.width = `${proteinPercent}%`;
+    if (carbsFill) carbsFill.style.width = `${carbsPercent}%`;
+    if (fatsFill) fatsFill.style.width = `${fatsPercent}%`;
+    if (fiberFill) fiberFill.style.width = `${fiberPercent}%`;
+    
+    // Update circle
+    const circle = document.querySelector('.nutrition-circle svg circle:last-child');
+    const text = document.querySelector('.nutrition-circle text');
+    if (circle && text) {
+        const circumference = 283;
+        const offset = circumference - (caloriesPercent / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+        text.textContent = `${Math.round(caloriesPercent)}%`;
+    }
+}
+
+function selectMeal(meal) {
+    currentNutrition.calories += meal.calories;
+    currentNutrition.protein += meal.protein;
+    currentNutrition.carbs += meal.carbs;
+    currentNutrition.fats += meal.fats;
+    currentNutrition.fiber += meal.fiber;
+    
+    localStorage.setItem('currentNutrition', JSON.stringify(currentNutrition));
+    updateNutritionDisplay();
+    
+    // Show success message
+    const mealCard = event?.currentTarget;
+    if (mealCard) {
+        const originalBg = mealCard.style.background;
+        mealCard.style.background = '#e8f5e9';
+        setTimeout(() => {
+            mealCard.style.background = originalBg;
+        }, 500);
+    }
+    
+    alert(`✅ Added ${meal.name} to your daily nutrition!\n\nCalories: ${meal.calories}\nProtein: ${meal.protein}g`);
+}
+
+// ========== ROUTINES DATABASE ==========
+const routinesDatabase = [
+    {
+        name: "🏃 7 Minute Morning Boost",
+        time: "7 min",
+        calories: "80 cal",
+        difficulty: "beginner",
+        exercises: [
+            { name: "Jumping Jacks", reps: "30 seconds" },
+            { name: "Wall Sit", reps: "30 seconds" },
+            { name: "Push-ups", reps: "10 reps" },
+            { name: "Squats", reps: "15 reps" },
+            { name: "Plank", reps: "30 seconds" },
+            { name: "High Knees", reps: "30 seconds" },
+            { name: "Lunges", reps: "10 each leg" }
+        ]
+    },
+    {
+        name: "⚡ Quick HIIT Session",
+        time: "15 min",
+        calories: "180 cal",
+        difficulty: "intermediate",
+        exercises: [
+            { name: "High Knees", reps: "45 seconds" },
+            { name: "Burpees", reps: "10 reps" },
+            { name: "Mountain Climbers", reps: "45 seconds" },
+            { name: "Lunges", reps: "12 each leg" },
+            { name: "Rest", reps: "15 seconds" },
+            { name: "Squat Jumps", reps: "15 reps" },
+            { name: "Push-ups", reps: "12 reps" }
+        ]
+    },
+    {
+        name: "💺 Desk Break Stretch",
+        time: "5 min",
+        calories: "30 cal",
+        difficulty: "beginner",
+        exercises: [
+            { name: "Neck Rolls", reps: "10 each side" },
+            { name: "Shoulder Shrugs", reps: "15 reps" },
+            { name: "Seated Twist", reps: "10 each side" },
+            { name: "Wrist Stretches", reps: "15 seconds" },
+            { name: "Ankle Rotations", reps: "10 each side" },
+            { name: "Deep Breathing", reps: "5 breaths" }
+        ]
+    },
+    {
+        name: "💪 Core Strength Builder",
+        time: "12 min",
+        calories: "120 cal",
+        difficulty: "pro",
+        exercises: [
+            { name: "Crunches", reps: "20 reps" },
+            { name: "Leg Raises", reps: "15 reps" },
+            { name: "Russian Twists", reps: "20 reps" },
+            { name: "Bicycle Crunches", reps: "20 reps" },
+            { name: "Plank Hold", reps: "45 seconds" },
+            { name: "Side Plank", reps: "30 seconds each side" },
+            { name: "Mountain Climbers", reps: "30 seconds" }
+        ]
+    }
+];
+
+function loadRoutines() {
+    const routinesList = document.getElementById('routinesList');
+    if (routinesList) {
+        routinesList.innerHTML = routinesDatabase.map((routine, index) => `
+            <div class="routine-card">
+                <div class="routine-header">
+                    <span class="routine-name">${routine.name}</span>
+                    <button class="play-btn" data-routine="${index}">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+                <div class="routine-details">
+                    <span>⏱️ ${routine.time}</span>
+                    <span>🔥 ${routine.calories}</span>
+                </div>
+                <span class="difficulty ${routine.difficulty}">${routine.difficulty}</span>
+            </div>
+        `).join('');
+        
+        // Add play button event listeners
+        document.querySelectorAll('.play-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const routineIndex = parseInt(btn.dataset.routine);
+                showExerciseModal(routineIndex);
+            });
+        });
+    }
+}
+
+function showExerciseModal(routineIndex) {
+    const routine = routinesDatabase[routineIndex];
+    const modal = document.getElementById('exerciseModal');
+    const title = document.getElementById('exerciseTitle');
+    const details = document.getElementById('exerciseDetails');
+    
+    if (modal && title && details) {
+        title.innerHTML = `<i class="fas fa-dumbbell"></i> ${routine.name}`;
+        details.innerHTML = `
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f0f2f5; border-radius: 12px;">
+                <p>⏱️ <strong>Duration:</strong> ${routine.time}</p>
+                <p>🔥 <strong>Calories Burn:</strong> ${routine.calories}</p>
+                <p>📊 <strong>Difficulty:</strong> <span class="difficulty ${routine.difficulty}">${routine.difficulty}</span></p>
+            </div>
+            <h4 style="margin-bottom: 0.5rem;">📋 Exercises:</h4>
+            ${routine.exercises.map(ex => `
+                <div class="exercise-item">
+                    <span class="exercise-name">${ex.name}</span>
+                    <span class="exercise-reps">${ex.reps}</span>
+                </div>
+            `).join('')}
+            <div style="margin-top: 1rem; padding: 1rem; background: #e8f5e9; border-radius: 12px;">
+                <p>💡 <strong>Tip:</strong> Stay hydrated and listen to your body. Start slow and increase intensity gradually!</p>
+            </div>
+        `;
+        modal.style.display = 'flex';
+    }
 }
 
 // Wait for DOM to load
@@ -97,6 +402,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 const nextBtn = document.querySelector('[data-step="2"] .btn-next');
                 if (nextBtn) nextBtn.disabled = userData.dietaryPreferences.length === 0;
                 console.log('Dietary preferences:', userData.dietaryPreferences);
+                
+                // Save to localStorage for meals page
+                localStorage.setItem('dietaryPreferences', userData.dietaryPreferences.join(','));
             });
         });
         
@@ -255,6 +563,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 console.log('Saving user data:', userData);
+                
+                // Save dietary preferences to localStorage
+                localStorage.setItem('dietaryPreferences', userData.dietaryPreferences.join(','));
                 
                 // Show loading state
                 const originalText = completeBtn.innerHTML;
@@ -444,68 +755,68 @@ document.addEventListener('DOMContentLoaded', function() {
             greetingElement.innerHTML = `<i class="fas fa-user-circle"></i> Welcome, ${username || 'User'}!`;
         }
         
-        async function loadDashboard() {
-            try {
-                const profileRes = await fetch(`/api/profile/${userId}`);
-                const profileData = await profileRes.json();
-                
-                const profileSummary = document.getElementById('profileSummary');
-                if (profileData.profile && profileSummary) {
-                    const profile = profileData.profile;
-                    profileSummary.innerHTML = `
-                        <p><strong>🏃 Workout:</strong> ${profile.workoutFrequency || 'Not set'}</p>
-                        <p><strong>🥗 Diet:</strong> ${profile.dietaryPreferences?.join(', ') || 'Not set'}</p>
-                        <p><strong>⚠️ Allergies:</strong> ${profile.allergies?.join(', ') || 'None'}</p>
-                        <p><strong>📍 Location:</strong> ${profile.location || 'Not set'}</p>
-                        <p><strong>💰 Daily Budget:</strong> ₹${profile.budget?.daily || 150}</p>
-                    `;
+        // Load budget data from profile
+        fetch(`/api/profile/${userId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.profile && data.profile.budget) {
+                    userBudget = data.profile.budget;
+                    updateBudgetDisplay();
                 }
-                
-                const budget = profileData.profile?.budget?.daily || 150;
-                const mealRes = await fetch('/api/generate-meal-plan', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId, budget })
-                });
-                const mealData = await mealRes.json();
-                
-                const mealPlanElement = document.getElementById('mealPlan');
-                if (mealData.success && mealPlanElement) {
-                    const mealPlan = mealData.mealPlan;
-                    
-                    mealPlanElement.innerHTML = `
-                        ${mealPlan.items.map(item => `
-                            <div class="meal-item">
-                                <span class="meal-name">${item.name}</span>
-                                <span class="meal-price">₹${item.price}</span>
-                            </div>
-                        `).join('')}
-                        <div class="nutrition-stats">
-                            <div class="nutrition-stat">
-                                <div class="value">${mealPlan.totalProtein}g</div>
-                                <div class="label">Protein</div>
-                            </div>
-                            <div class="nutrition-stat">
-                                <div class="value">${mealPlan.totalCalories}</div>
-                                <div class="label">Calories</div>
-                            </div>
-                            <div class="nutrition-stat">
-                                <div class="value">₹${mealPlan.totalCost}</div>
-                                <div class="label">Total Cost</div>
-                            </div>
-                        </div>
-                    `;
+            });
+        
+        // Load meals
+        loadMeals();
+        
+        // Load routines
+        loadRoutines();
+        
+        // Initialize nutrition display
+        updateNutritionDisplay();
+        
+        // Expense buttons
+        document.querySelectorAll('.expense-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const amount = parseInt(btn.dataset.amount);
+                addExpense(amount);
+            });
+        });
+        
+        // Custom expense
+        const addCustomBtn = document.getElementById('addCustomExpense');
+        const customAmount = document.getElementById('customAmount');
+        if (addCustomBtn && customAmount) {
+            addCustomBtn.addEventListener('click', () => {
+                const amount = parseInt(customAmount.value);
+                if (amount > 0) {
+                    addExpense(amount, 'Custom expense');
+                    customAmount.value = '';
+                } else {
+                    alert('Please enter a valid amount');
                 }
-            } catch (error) {
-                console.error('Error loading dashboard:', error);
-            }
+            });
         }
         
-        loadDashboard();
+        // Close modal
+        const closeModal = document.querySelector('.exercise-close');
+        if (closeModal) {
+            closeModal.addEventListener('click', () => {
+                const modal = document.getElementById('exerciseModal');
+                if (modal) modal.style.display = 'none';
+            });
+        }
         
-        const regenerateBtn = document.getElementById('regenerateBtn');
-        if (regenerateBtn) {
-            regenerateBtn.addEventListener('click', loadDashboard);
+        window.onclick = (e) => {
+            const modal = document.getElementById('exerciseModal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+        
+        // Regenerate meals button (if exists)
+        const regenerateMealsBtn = document.getElementById('regenerateMealsBtn');
+        if (regenerateMealsBtn) {
+            regenerateMealsBtn.addEventListener('click', loadMeals);
         }
         
         const logoutBtn = document.getElementById('logoutBtn');
