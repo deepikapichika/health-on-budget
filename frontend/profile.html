@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="profile-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health on <span class="highlight">Budget</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/recipes">Recipes</a>
+                <a href="/stores">Stores</a>
+                <a href="/profile" class="active">Profile</a>
+                <span class="user-greeting" id="userGreeting"></span>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <!-- Profile Header with Photo -->
+        <div class="profile-header-card">
+            <div class="profile-photo-section">
+                <div class="profile-photo" id="profilePhoto">
+                    <i class="fas fa-user-circle"></i>
+                    <button class="edit-photo-btn" id="editPhotoBtn"><i class="fas fa-camera"></i></button>
+                </div>
+                <h2 id="profileName">User Name</h2>
+                <p id="profileEmail">user@example.com</p>
+                <span class="profile-badge" id="profileMemberSince">Member since 2024</span>
+            </div>
+        </div>
+
+        <!-- Profile Content Grid -->
+        <div class="profile-content-grid">
+            <!-- Personal Information Card -->
+            <div class="profile-info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user"></i> Personal Information</h3>
+                    <button class="edit-btn" onclick="openEditModal('personal')"><i class="fas fa-edit"></i> Edit</button>
+                </div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Full Name:</span>
+                        <span class="info-value" id="displayFullName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value" id="displayEmail">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone:</span>
+                        <span class="info-value" id="displayPhone">Not provided</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Age:</span>
+                        <span class="info-value" id="displayAge">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender:</span>
+                        <span class="info-value" id="displayGender">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Height:</span>
+                        <span class="info-value" id="displayHeight">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Weight:</span>
+                        <span class="info-value" id="displayWeight">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">BMI:</span>
+                        <span class="info-value" id="displayBMI">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Location:</span>
+                        <span class="info-value" id="displayLocation">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Preferences Card -->
+            <div class="profile-info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-heartbeat"></i> Health Preferences</h3>
+                    <button class="edit-btn" onclick="openEditModal('health')"><i class="fas fa-edit"></i> Edit</button>
+                </div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Fitness Goal:</span>
+                        <span class="info-value" id="displayFitnessGoal">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Workout Frequency:</span>
+                        <span class="info-value" id="displayWorkout">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Daily Calorie Target:</span>
+                        <span class="info-value" id="displayCalories">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Daily Protein Target:</span>
+                        <span class="info-value" id="displayProtein">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Diet Preference:</span>
+                        <span class="info-value" id="displayDiet">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Allergies:</span>
+                        <span class="info-value" id="displayAllergies">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Info Card -->
+            <div class="profile-info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-wallet"></i> Budget Settings</h3>
+                    <button class="edit-btn" onclick="openEditModal('budget')"><i class="fas fa-edit"></i> Edit</button>
+                </div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Daily Budget:</span>
+                        <span class="info-value" id="displayDailyBudget">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Weekly Budget:</span>
+                        <span class="info-value" id="displayWeeklyBudget">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Monthly Budget:</span>
+                        <span class="info-value" id="displayMonthlyBudget">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Settings Card -->
+            <div class="profile-info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-shield-alt"></i> Account Settings</h3>
+                </div>
+                <div class="settings-buttons">
+                    <button class="setting-btn" onclick="openEditModal('password')">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="setting-btn" onclick="openNotificationSettings()">
+                        <i class="fas fa-bell"></i> Notification Preferences
+                    </button>
+                    <button class="setting-btn" onclick="openPrivacySettings()">
+                        <i class="fas fa-lock"></i> Privacy Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Support Card -->
+            <div class="profile-info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-headset"></i> Support</h3>
+                </div>
+                <div class="settings-buttons">
+                    <button class="setting-btn" onclick="openHelp()">
+                        <i class="fas fa-question-circle"></i> Help Center
+                    </button>
+                    <button class="setting-btn" onclick="contactSupport()">
+                        <i class="fas fa-envelope"></i> Contact Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content edit-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Information</h3>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editForm" class="edit-form">
+                <div id="editFormFields"></div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content edit-modal">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-modal" onclick="closePasswordModal()">&times;</button>
+            </div>
+            <form id="passwordForm" class="edit-form">
+                <div class="input-group">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="input-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="closePasswordModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <style>
+        .profile-page { background: #f5f7fa; min-height: 100vh; }
+        .profile-container { max-width: 1000px; margin: 80px auto 2rem; padding: 2rem; }
+        
+        /* Profile Header Card */
+        .profile-header-card {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .profile-photo-section { position: relative; display: inline-block; }
+        .profile-photo { position: relative; display: inline-block; }
+        .profile-photo i { font-size: 80px; color: white; }
+        .edit-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            color: #4CAF50;
+        }
+        .profile-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Profile Grid */
+        .profile-content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+        }
+        .profile-info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .card-header h3 { color: #333; margin: 0; }
+        .card-header h3 i { color: #4CAF50; margin-right: 0.5rem; }
+        .edit-btn {
+            background: none;
+            border: none;
+            color: #4CAF50;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .info-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-label { font-weight: 600; color: #666; }
+        .info-value { color: #333; }
+        
+        /* Settings Buttons */
+        .settings-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .setting-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .setting-btn:hover { background: #e8f5e9; transform: translateX(5px); }
+        .setting-btn i { width: 24px; color: #4CAF50; }
+        
+        /* Edit Modal */
+        .edit-modal { max-width: 500px; width: 90%; }
+        .edit-form { display: flex; flex-direction: column; gap: 1rem; }
+        .form-buttons { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem; }
+        .form-buttons button { padding: 0.5rem 1.5rem; }
+        
+        @media (max-width: 768px) {
+            .profile-content-grid { grid-template-columns: 1fr; }
+            .info-item { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+        }
+    </style>
+</body>
+</html>

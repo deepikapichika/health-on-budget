@@ -16,10 +16,17 @@
                 <span>Health on <span class="highlight">Budget</span></span>
             </div>
             <div class="nav-links">
-                <span class="user-greeting" id="userGreeting"></span>
-                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-            </div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/recipes">Recipes</a>
+    <a href="/stores">Stores</a>
+    <a href="/profile">Profile</a>
+    <span class="user-greeting" id="userGreeting"></span>
+    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+<div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
         </div>
+    </div>
     </nav>
 
     <div class="dashboard-container">
@@ -29,6 +36,19 @@
         </div>
 
         <div class="dashboard-grid">
+            <!-- Health Snapshot Card - NEW -->
+            <div class="dashboard-card health-summary-card" style="grid-column: span 2;">
+                <h3><i class="fas fa-chart-line"></i> Your Health Snapshot</h3>
+                <div id="healthSnapshot" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+                    <div><strong id="displayAge">-</strong><br><small>Age</small></div>
+                    <div><strong id="displayHeight">-</strong><br><small>Height</small></div>
+                    <div><strong id="displayWeight">-</strong><br><small>Weight</small></div>
+                    <div><strong id="displayBMI">-</strong><br><small>BMI</small></div>
+                    <div><strong id="displayCalorieTarget">-</strong><br><small>Daily Calories</small></div>
+                    <div><strong id="displayProteinTarget">-</strong><br><small>Daily Protein</small></div>
+                </div>
+            </div>
+
             <!-- 1. BUDGET TRACKER CARD -->
             <div class="dashboard-card budget-tracker">
                 <h3><i class="fas fa-wallet"></i> Budget Tracker</h3>
@@ -108,28 +128,28 @@
                         <div class="macro-item">
                             <span class="macro-label">Protein</span>
                             <div class="macro-bar">
-                                <div class="macro-fill protein-fill" style="width: 60%"></div>
+                                <div class="macro-fill protein-fill" style="width: 0%"></div>
                             </div>
-                            <span class="macro-value" id="proteinValue">0g / 45g</span>
+                            <span class="macro-value" id="proteinValue">0g / 0g</span>
                         </div>
                         <div class="macro-item">
                             <span class="macro-label">Carbs</span>
                             <div class="macro-bar">
-                                <div class="macro-fill carbs-fill" style="width: 55%"></div>
+                                <div class="macro-fill carbs-fill" style="width: 0%"></div>
                             </div>
                             <span class="macro-value" id="carbsValue">0g / 250g</span>
                         </div>
                         <div class="macro-item">
                             <span class="macro-label">Fats</span>
                             <div class="macro-bar">
-                                <div class="macro-fill fats-fill" style="width: 40%"></div>
+                                <div class="macro-fill fats-fill" style="width: 0%"></div>
                             </div>
-                            <span class="macro-value" id="fatsValue">0g / 50g</span>
+                            <span class="macro-value" id="fatsValue">0g / 55g</span>
                         </div>
                         <div class="macro-item">
                             <span class="macro-label">Fiber</span>
                             <div class="macro-bar">
-                                <div class="macro-fill fiber-fill" style="width: 35%"></div>
+                                <div class="macro-fill fiber-fill" style="width: 0%"></div>
                             </div>
                             <span class="macro-value" id="fiberValue">0g / 30g</span>
                         </div>
@@ -139,6 +159,16 @@
         </div>
     </div>
 
+<!-- Weekly Calendar Card -->
+<div class="dashboard-card calendar-card">
+    <h3><i class="fas fa-calendar-alt"></i> Weekly Performance</h3>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div class="calendar-legend">
+        <span><span class="legend-dot" style="background: #4CAF50;"></span> Good Day (>80%)</span>
+        <span><span class="legend-dot" style="background: #FF9800;"></span> Average Day (50-80%)</span>
+        <span><span class="legend-dot" style="background: #f44336;"></span> Below Target (<50%)</span>
+    </div>
+</div>
     <!-- Exercise Modal -->
     <div id="exerciseModal" class="modal">
         <div class="modal-content exercise-modal">
@@ -270,6 +300,7 @@
             padding: 1rem;
             margin-bottom: 1rem;
             transition: all 0.2s;
+            cursor: pointer;
         }
         
         .meal-card:hover {
@@ -472,9 +503,20 @@
             float: right;
         }
         
+        .health-summary-card {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+        
+        .health-summary-card h3 i {
+            color: #2e7d32;
+        }
+        
         @media (max-width: 768px) {
             .nutrition-stats-large {
                 flex-direction: column;
+            }
+            .health-summary-card {
+                grid-column: span 1 !important;
             }
         }
     </style>

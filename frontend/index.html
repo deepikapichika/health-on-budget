@@ -11,22 +11,22 @@
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-heartbeat"></i>
-                <span>Health on <span class="highlight">Budget</span></span>
-            </div>
-            <div class="nav-links" id="navLinks">
-                <a href="/" class="active">Home</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact</a>
-                <a href="/register" class="login-btn">Login/Signup</a>
-            </div>
-            <div class="menu-icon" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
-            </div>
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            <span>Health on <span class="highlight">Budget</span></span>
         </div>
-    </nav>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+            <a href="/register" class="login-btn">Login/Signup</a>
+        </div>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -198,11 +198,26 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
+<script>
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        if (navLinks) {
             navLinks.classList.toggle('active');
+            console.log('Menu toggled:', navLinks.classList);
         }
-    </script>
+    }
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const navLinks = document.getElementById('navLinks');
+        const menuIcon = document.querySelector('.menu-icon');
+        
+        if (navLinks && navLinks.classList && navLinks.classList.contains('active')) {
+            if (menuIcon && !menuIcon.contains(event.target) && !navLinks.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        }
+    });
+</script>
 </body>
 </html>

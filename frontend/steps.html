@@ -24,9 +24,35 @@
         </div>
 
         <div class="steps-card">
-            <!-- Step 1: Workout Frequency -->
+            <!-- Step 1: Personal Information + Workout Frequency -->
             <div class="step-content active" data-step="1">
-                <h2>How often do you work out?</h2>
+                <h2>Tell us about yourself</h2>
+                <p>This helps us calculate your exact nutritional needs</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label><i class="fas fa-calendar-alt"></i> Age (2-30 yrs)</label>
+                        <input type="number" id="userAge" min="2" max="30" placeholder="e.g., 21" style="width: 100%;">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label><i class="fas fa-arrow-up"></i> Height (cm)</label>
+                        <input type="number" id="userHeight" min="50" max="250" placeholder="e.g., 170" style="width: 100%;">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+                        <input type="number" id="userWeight" min="10" max="200" placeholder="e.g., 65" style="width: 100%;">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label><i class="fas fa-venus-mars"></i> Gender</label>
+                        <select id="userGender" style="width: 100%;">
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 0.5rem;">How often do you work out?</h2>
                 <p>This helps us recommend the right meals and routines for your lifestyle.</p>
                 
                 <div class="options-grid">
@@ -58,7 +84,7 @@
                 </div>
                 
                 <div class="step-buttons">
-                    <button class="btn-next" disabled>Next <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn-next" id="personalInfoNext" disabled>Next <i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -162,7 +188,7 @@
                 </div>
             </div>
 
-            <!-- Step 4: Location - IMPROVED -->
+            <!-- Step 4: Location -->
             <div class="step-content" data-step="4">
                 <h2>Where are you located?</h2>
                 <p>Enter your city or area to find affordable food options nearby.</p>
@@ -197,7 +223,7 @@
                 </div>
             </div>
 
-            <!-- Step 5: Budget - IMPROVED -->
+            <!-- Step 5: Budget -->
             <div class="step-content" data-step="5">
                 <h2>What's your food budget?</h2>
                 <p>Enter at least one budget amount to help us suggest affordable meals.</p>

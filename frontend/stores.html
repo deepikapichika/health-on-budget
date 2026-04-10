@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Stores - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="stores-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health on <span class="highlight">Budget</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/recipes">Recipes</a>
+                <a href="/stores" class="active">Stores</a>
+                <a href="/profile">Profile</a>
+                <span class="user-greeting" id="userGreeting"></span>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="stores-container">
+        <div class="stores-header">
+            <h1>🏪 Nearby Grocery Stores</h1>
+            <p>Affordable options near you based on your location and budget</p>
+        </div>
+
+        <div id="storesGrid" class="stores-grid">
+            <div style="text-align: center; padding: 2rem;">Loading stores near you...</div>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content menu-modal">
+            <div class="modal-header">
+                <h3 id="menuTitle">Store Items</h3>
+                <button class="close-modal menu-close">&times;</button>
+            </div>
+            <div id="menuDetails" class="menu-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <style>
+        .stores-page { background: #f5f7fa; min-height: 100vh; }
+        .stores-container { max-width: 1200px; margin: 80px auto 2rem; padding: 2rem; }
+        .stores-header { text-align: center; margin-bottom: 2rem; }
+        .stores-header h1 { color: #333; margin-bottom: 0.5rem; }
+        .stores-header p { color: #666; }
+        .stores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .store-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .store-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .store-card-content { padding: 1.5rem; }
+        .store-name { font-size: 1.2rem; font-weight: 700; color: #333; margin-bottom: 0.5rem; }
+        .store-meta { display: flex; gap: 1rem; margin: 0.5rem 0; font-size: 0.8rem; color: #666; flex-wrap: wrap; }
+        .store-address { color: #888; font-size: 0.8rem; margin: 0.5rem 0; }
+        .store-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e0e0e0; }
+        .menu-btn { background: #4CAF50; color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; }
+        .menu-modal { max-width: 500px; max-height: 80vh; overflow-y: auto; }
+        .menu-item { display: flex; justify-content: space-between; padding: 0.8rem; border-bottom: 1px solid #e0e0e0; }
+        .menu-item-name { font-weight: 600; }
+        .menu-item-price { color: #4CAF50; font-weight: 700; }
+        @media (max-width: 768px) { .stores-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>

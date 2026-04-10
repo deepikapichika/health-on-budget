@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes - Health on Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="recipes-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health on <span class="highlight">Budget</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/recipes" class="active">Recipes</a>
+                <a href="/stores">Stores</a>
+                <a href="/profile">Profile</a>
+                <span class="user-greeting" id="userGreeting"></span>
+                
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="recipes-container">
+        <div class="recipes-header">
+            <h1>🍽️ Personalized Meal Plans</h1>
+            <p>Recipes tailored to your diet, allergies, and budget</p>
+        </div>
+
+        <div class="meal-tabs">
+            <button class="tab-btn active" data-meal="breakfast">🌅 Breakfast</button>
+            <button class="tab-btn" data-meal="lunch">☀️ Lunch</button>
+            <button class="tab-btn" data-meal="dinner">🌙 Dinner</button>
+        </div>
+
+        <div id="recipesGrid" class="recipes-grid">
+            <div style="text-align: center; grid-column: 1/-1;">Loading recipes...</div>
+        </div>
+    </div>
+
+    <div id="recipeModal" class="modal">
+        <div class="modal-content recipe-modal">
+            <div class="modal-header">
+                <h3 id="recipeTitle">Recipe Details</h3>
+                <button class="close-modal recipe-close">&times;</button>
+            </div>
+            <div id="recipeDetails" class="recipe-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <style>
+        .recipes-page { background: #f5f7fa; min-height: 100vh; }
+        .recipes-container { max-width: 1200px; margin: 80px auto 2rem; padding: 2rem; }
+        .recipes-header { text-align: center; margin-bottom: 2rem; }
+        .recipes-header h1 { color: #333; margin-bottom: 0.5rem; }
+        .recipes-header p { color: #666; }
+        .meal-tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .tab-btn { padding: 0.75rem 2rem; border: none; background: #e0e0e0; border-radius: 40px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .tab-btn.active { background: #4CAF50; color: white; }
+        .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .recipe-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); cursor: pointer; transition: transform 0.3s; }
+        .recipe-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .recipe-card-content { padding: 1.5rem; }
+        .recipe-name { font-size: 1.2rem; font-weight: 700; color: #333; margin-bottom: 0.5rem; }
+        .recipe-meta { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.8rem; color: #666; }
+        .recipe-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .recipe-badge { background: #e8f5e9; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; color: #2e7d32; }
+        .recipe-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e0e0e0; }
+        .recipe-price { color: #4CAF50; font-weight: 700; }
+        .view-btn { background: #4CAF50; color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; }
+        .recipe-modal { max-width: 600px; max-height: 80vh; overflow-y: auto; }
+        .recipe-details { padding: 1rem; }
+        .ingredients-list, .steps-list { margin: 1rem 0; padding-left: 1.5rem; }
+        .ingredients-list li, .steps-list li { margin-bottom: 0.5rem; }
+        @media (max-width: 768px) { .recipes-grid { grid-template-columns: 1fr; } }
+    </style>
+</body>
+</html>
